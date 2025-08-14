@@ -1,0 +1,39 @@
+
+{% extends "base.html" %}
+{% block content %}
+<div class="flex items-center gap-2 mb-4">
+  <button onclick="fetchNow(this)" class="px-4 py-2 rounded bg-blue-600 text-white">تحديث الآن</button>
+  <form method="get" action="/" class="flex items-center gap-2">
+    <select name="platform" class="border rounded px-3 py-2">
+      <option value="">كل المنصات</option>
+      {% for p in platforms %}
+        <option value="{{p}}" {% if p==active_platform %}selected{% endif %}>{{p|upper}}</option>
+      {% endfor %}
+    </select>
+    <select name="date_filter" class="border rounded px-3 py-2">
+      <option value="">كل الفترات</option>
+      <option value="today" {% if date_filter=='today' %}selected{% endif %}>اليوم</option>
+      <option value="last7" {% if date_filter=='last7' %}selected{% endif %}>آخر 7 أيام</option>
+      <option value="month" {% if date_filter=='month' %}selected{% endif %}>هذا الشهر</option>
+    </select>
+    <button class="px-4 py-2 rounded bg-slate-200">تصفية</button>
+  </form>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for post in posts %}
+  <article class="bg-white rounded-2xl border p-3 shadow-sm">
+    <div class="text-xs text-slate-500 mb-2">{{post.platform|upper}} • {{post.published_at.strftime("%Y-%m-%d %H:%M") if post.published_at else ""}}</div>
+    <a href="{{post.permalink}}" target="_blank" class="block">
+      {% if post.media_url %}
+      <img src="{{post.media_url}}" class="w-full aspect-video object-cover rounded-xl mb-2" onerror="this.style.display='none'">
+      {% endif %}
+      <h3 class="font-semibold">{{post.title}}</h3>
+      <p class="text-slate-600 text-sm line-clamp-3">{{post.caption}}</p>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% if posts|length == 0 %}
+<div class="text-center text-slate-500 py-16">لا توجد منشورات بعد. أضف الحسابات من <a href="/settings" class="text-blue-600 underline">الإعدادات</a>.</div>
+{% endif %}
+{% endblock %}

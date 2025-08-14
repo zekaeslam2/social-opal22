@@ -1,0 +1,10 @@
+fastapi==0.112.1
+uvicorn[standard]==0.30.6
+requests==2.32.3
+SQLAlchemy==2.0.32
+python-dotenv==1.0.1
+APScheduler==3.10.4
+Jinja2==3.1.4
+pydantic==2.8.2
+python-multipart==0.0.9
+isodate==0.7.13
